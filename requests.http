@@ -1,0 +1,97 @@
+### Task Management API - Ejemplos de Peticiones
+
+### Variables
+@baseUrl = http://localhost:3000/api
+@contentType = application/json
+
+### Health Check
+GET http://localhost:3000/health
+
+### 1. Crear una tarea
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "titulo": "Aprender TypeScript",
+  "descripcion": "Estudiar conceptos avanzados de TypeScript como genéricos, decoradores y tipos avanzados"
+}
+
+### 2. Crear otra tarea
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "titulo": "Configurar proyecto Node.js",
+  "descripcion": "Establecer un proyecto de Node.js con TypeScript, Express y SQLite"
+}
+
+### 3. Crear una tercera tarea
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "titulo": "Implementar API REST",
+  "descripcion": "Crear endpoints para CRUD de tareas con validaciones"
+}
+
+### 4. Obtener todas las tareas
+GET {{baseUrl}}/tasks
+
+### 5. Obtener una tarea específica (cambiar UUID)
+GET {{baseUrl}}/tasks/{ID_TAREA}
+
+### 6. Actualizar estado a "en progreso"
+PUT {{baseUrl}}/tasks/{ID_TAREA}
+Content-Type: {{contentType}}
+
+{
+  "estado": "en progreso"
+}
+
+### 7. Actualizar estado a "completada"
+PUT {{baseUrl}}/tasks/{ID_TAREA}
+Content-Type: {{contentType}}
+
+{
+  "estado": "completada"
+}
+
+### 8. Volver a estado "pendiente"
+PUT {{baseUrl}}/tasks/{ID_TAREA}
+Content-Type: {{contentType}}
+
+{
+  "estado": "pendiente"
+}
+
+### 9. Eliminar una tarea
+DELETE {{baseUrl}}/tasks/{ID_TAREA}
+
+### 10. Intentar obtener tarea eliminada (debe retornar 404)
+GET {{baseUrl}}/tasks/{ID_TAREA}
+
+### ERRORES - Peticiones que deberían fallar
+
+### Error 400: Falta título
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "descripcion": "Solo descripción, sin título"
+}
+
+### Error 400: Estado inválido
+PUT {{baseUrl}}/tasks/{ID_TAREA}
+Content-Type: {{contentType}}
+
+{
+  "estado": "en construccion"
+}
+
+### Error 404: ID no existe
+GET {{baseUrl}}/tasks/00000000-0000-0000-0000-000000000000
+
+### Notas:
+### - Reemplaza {ID_TAREA} con UUIDs reales obtenidos de las respuestas
+### - Usa una extensión REST Client (Thunder Client, REST Client, etc.) para ejecutar estos ejemplos
+### - O usa curl desde línea de comandos

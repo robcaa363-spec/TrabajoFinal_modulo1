@@ -1,0 +1,280 @@
+#!/bin/bash
+# Script para visualizar la estructura del proyecto
+# Ejecutar: bash view-structure.sh
+
+cat << 'EOF'
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    TASK MANAGEMENT API                                    ║
+║                        Estructura del Proyecto                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+trabFinal/ (Directorio raíz del proyecto)
+│
+├─ 📁 src/ (Código fuente TypeScript)
+│  │
+│  ├─ 📄 app.ts
+│  │  └─ Servidor principal Express
+│  │     • Configuración de middleware
+│  │     • Inicialización de BD
+│  │     • Definición de rutas
+│  │     • Manejo de errores
+│  │
+│  ├─ 📁 models/
+│  │  └─ 📄 Task.ts
+│  │     • Interface ITask (contrato de datos)
+│  │     • Class Task (implementación)
+│  │     • Propiedades: id, titulo, descripcion, estado
+│  │
+│  ├─ 📁 services/
+│  │  └─ 📄 DatabaseService.ts
+│  │     • Gestión de conexión SQLite
+│  │     • Métodos CRUD asincronos
+│  │     • initialize() - Crear tabla
+│  │     • createTask() - Crear tarea
+│  │     • getAllTasks() - Obtener todas
+│  │     • getTaskById() - Obtener por ID
+│  │     • updateTaskStatus() - Actualizar
+│  │     • deleteTask() - Eliminar
+│  │     • close() - Cerrar conexión
+│  │
+│  ├─ 📁 controllers/
+│  │  └─ 📄 TaskController.ts
+│  │     • Validación de peticiones HTTP
+│  │     • Manejo de errores de negocio
+│  │     • createTask() - POST
+│  │     • getAllTasks() - GET (listar)
+│  │     • getTaskById() - GET (por ID)
+│  │     • updateTaskStatus() - PUT
+│  │     • deleteTask() - DELETE
+│  │
+│  └─ 📁 routes/
+│     └─ 📄 taskRoutes.ts
+│        • Definición de endpoints REST
+│        • POST /tasks
+│        • GET /tasks
+│        • GET /tasks/:id
+│        • PUT /tasks/:id
+│        • DELETE /tasks/:id
+│
+├─ 📁 dist/ (Código compilado - generado con npm run build)
+│  │
+│  ├─ app.js (compilado)
+│  ├─ models/
+│  │  └─ Task.js
+│  ├─ services/
+│  │  └─ DatabaseService.js
+│  ├─ controllers/
+│  │  └─ TaskController.js
+│  ├─ routes/
+│  │  └─ taskRoutes.js
+│  └─ *.js.map (Source maps para debugging)
+│
+├─ 📁 node_modules/ (Dependencias instaladas con npm install)
+│  ├─ express/
+│  ├─ sqlite3/
+│  ├─ uuid/
+│  ├─ typescript/
+│  ├─ ts-node/
+│  └─ ... (otros paquetes y dependencias)
+│
+├─ 📄 package.json
+│  ├─ Información del proyecto
+│  ├─ Dependencias (express, sqlite3, uuid)
+│  ├─ DevDependencies (typescript, ts-node, @types/*)
+│  └─ Scripts (build, start, dev)
+│
+├─ 📄 tsconfig.json
+│  ├─ Configuración de TypeScript
+│  ├─ Opciones de compilación
+│  ├─ Rutas de archivos
+│  └─ Niveles de estrictez
+│
+├─ 📄 .env.example
+│  ├─ PORT=3000
+│  ├─ NODE_ENV=development
+│  ├─ DATABASE_PATH=:memory:
+│  └─ LOG_LEVEL=debug
+│
+├─ 📄 .gitignore
+│  ├─ node_modules/
+│  ├─ dist/
+│  ├─ *.log
+│  ├─ .env
+│  └─ *.db
+│
+├─ 📄 README.md ⭐ LEER PRIMERO
+│  ├─ Descripción del proyecto
+│  ├─ Características principales
+│  ├─ Cómo instalar
+│  ├─ Cómo usar
+│  ├─ Endpoints de API con ejemplos
+│  └─ Códigos HTTP
+│
+├─ 📄 ARQUITECTURA.md 📚 DOCUMENTACIÓN TÉCNICA
+│  ├─ Patrón MVC explicado
+│  ├─ Principios SOLID aplicados
+│  ├─ Flujo de peticiones
+│  ├─ Tipado TypeScript
+│  ├─ Async/Await
+│  ├─ Validación de datos
+│  ├─ Base de datos
+│  └─ Escalabilidad
+│
+├─ 📄 INSTALACION.md 🚀 GUÍA PASO A PASO
+│  ├─ Requisitos previos
+│  ├─ Instalación de dependencias
+│  ├─ Cómo ejecutar
+│  ├─ Cómo probar la API
+│  ├─ Troubleshooting
+│  └─ Comandos útiles
+│
+├─ 📄 RESUMEN.md 📋 ESTE ARCHIVO
+│  ├─ Resumen ejecutivo
+│  ├─ Archivos generados
+│  ├─ Cómo usar
+│  ├─ Conceptos implementados
+│  └─ Escalabilidad futura
+│
+├─ 📄 requests.http 🧪 EJEMPLOS DE PRUEBA
+│  ├─ Crear tarea
+│  ├─ Listar tareas
+│  ├─ Obtener una tarea
+│  ├─ Actualizar estado
+│  ├─ Eliminar tarea
+│  └─ Health check
+│
+└─ 📄 start.bat ⚡ INICIO RÁPIDO (Windows)
+   ├─ Verifica Node.js
+   ├─ Instala dependencias
+   └─ Inicia servidor
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                        FLUJO DE DATOS                                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+CREAR TAREA:
+
+Cliente                 Routes              Controller              Service
+   │                      │                     │                     │
+   ├─ POST /api/tasks ───>│                     │                     │
+   │   {titulo, desc}     ├─ Enruta a ────────>│                     │
+   │                      │                     ├─ Valida entrada    │
+   │                      │                     ├─ Llama ──────────>│
+   │                      │                     │                   │
+   │                      │                     │                   ├─ Genera UUID
+   │                      │                     │                   ├─ Inserta en BD
+   │                      │                     │                   ├─ Retorna Task
+   │                      │                     │<─ Respuesta ──────┤
+   │                      │                     │                   │
+   │<─ 201 Created ───────│<─ Respuesta ──────┤
+│   {tarea}              │                     │
+   │                      │                     │
+
+
+OBTENER TAREAS:
+
+Cliente                 Routes              Controller              Service
+   │                      │                     │                     │
+   ├─ GET /api/tasks ────>│                     │                     │
+   │                      ├─ Enruta a ────────>│                     │
+   │                      │                     ├─ Llama ──────────>│
+   │                      │                     │                   │
+   │                      │                     │                   ├─ Query SELECT
+   │                      │                     │                   ├─ Retorna [Task[]]
+   │                      │                     │<─ Respuesta ──────┤
+   │                      │                     │                   │
+   │<─ 200 OK ────────────│<─ JSON ──────────┤
+   │  {total, tareas}     │                     │
+   │                      │                     │
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     CÓMO EMPEZAR (3 PASOS)                                 ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+1️⃣  INSTALAR DEPENDENCIAS
+    $ npm install
+
+2️⃣  EJECUTAR SERVIDOR
+    $ npm run dev
+    ✓ http://localhost:3000
+
+3️⃣  PROBAR API
+    $ curl http://localhost:3000/api/tasks
+    O usar requests.http en VS Code
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                       CONCEPTOS CLAVE                                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+TypeScript         → Tipos estáticos, evita errores
+Async/Await        → No bloquea el servidor
+REST API           → Métodos HTTP estándar
+SQLite             → Base de datos ligera
+MVC                → Separación de responsabilidades
+SOLID              → Principios de diseño
+Inyección Deps.    → Código desacoplado
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         ENDPOINTS API                                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────┬──────────────┬──────────────────┬─────────────┐
+│ Método  │ Ruta         │ Acción           │ Código      │
+├─────────┼──────────────┼──────────────────┼─────────────┤
+│ POST    │ /api/tasks   │ Crear tarea      │ 201 Created │
+│ GET     │ /api/tasks   │ Listar todas     │ 200 OK      │
+│ GET     │ /api/tasks/:id  │ Obtener una  │ 200 OK      │
+│ PUT     │ /api/tasks/:id  │ Actualizar   │ 200 OK      │
+│ DELETE  │ /api/tasks/:id  │ Eliminar     │ 200 OK      │
+│ GET     │ /health      │ Health check     │ 200 OK      │
+└─────────┴──────────────┴──────────────────┴─────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                       TECNOLOGÍAS                                          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Frontend (Cliente)
+  └─ HTTP + JSON (cualquier cliente HTTP)
+
+Backend (Este proyecto)
+  ├─ Runtime: Node.js (JavaScript engine)
+  ├─ Lenguaje: TypeScript (JavaScript tipado)
+  ├─ Framework: Express (servidor web)
+  ├─ BD: SQLite (base de datos)
+  └─ Runtime TS: ts-node (ejecuta TS directo)
+
+Desarrollo
+  ├─ npm (gestor de paquetes)
+  ├─ TypeScript (compilador)
+  ├─ package.json (dependencias)
+  └─ tsconfig.json (configuración)
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                        DOCUMENTACIÓN                                       ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Archivo             Contenido
+─────────────────   ─────────────────────────────────────────
+README.md           Guía general, endpoints, ejemplos
+ARQUITECTURA.md     Patrones, SOLID, tipado, flujos
+INSTALACION.md      Paso a paso, troubleshooting, comandos
+RESUMEN.md          Este documento
+requests.http       Ejemplos de peticiones listos para usar
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    ¡LISTO PARA EMPEZAR!                                    ║
+║                                                                            ║
+║  Sigue INSTALACION.md para instrucciones detalladas                        ║
+║  Lee README.md para información de la API                                  ║
+║  Consulta ARQUITECTURA.md para entender el diseño                          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+EOF

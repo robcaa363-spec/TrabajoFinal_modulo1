@@ -1,0 +1,261 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                     🎯 TASK MANAGEMENT API 🎯                             ║
+║                   Sistema de Gestión de Tareas en TypeScript              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🚀 INICIO RÁPIDO - 3 PASOS                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  1️⃣  npm install          # Instalar dependencias
+  
+  2️⃣  npm run dev          # Ejecutar servidor
+  
+  3️⃣  curl http://localhost:3000/api/tasks  # Probar API
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📚 DOCUMENTACIÓN                                                         ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  📖 README.md
+     ├─ Descripción general
+     ├─ Cómo instalar
+     ├─ Endpoints de API
+     └─ Ejemplos de uso
+
+  🏗️  ARQUITECTURA.md
+     ├─ Patrón MVC
+     ├─ Principios SOLID
+     ├─ Flujo de peticiones
+     └─ Conceptos técnicos
+
+  🔧 INSTALACION.md
+     ├─ Requisitos
+     ├─ Paso a paso
+     ├─ Troubleshooting
+     └─ Comandos útiles
+
+  📋 RESUMEN.md
+     ├─ Resumen ejecutivo
+     ├─ Estructura de archivos
+     ├─ Tecnologías usadas
+     └─ Próximos pasos
+
+  📁 ESTRUCTURA.txt
+     ├─ Arbol de directorios
+     ├─ Descripción de archivos
+     └─ Visión general del proyecto
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ✨ CARACTERÍSTICAS PRINCIPALES                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  ✅ TypeScript (lenguaje tipado)
+  ✅ Async/Await (no bloquea el servidor)
+  ✅ REST API (endpoints HTTP estándar)
+  ✅ SQLite (base de datos ligera)
+  ✅ Arquitectura MVC (separación clara)
+  ✅ Principios SOLID (código mantenible)
+  ✅ Validación de datos (seguridad)
+  ✅ Manejo de errores (robusto)
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🔗 API ENDPOINTS                                                         ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  POST   /api/tasks              ➜ Crear tarea
+  GET    /api/tasks              ➜ Listar todas
+  GET    /api/tasks/:id          ➜ Obtener una
+  PUT    /api/tasks/:id          ➜ Actualizar estado
+  DELETE /api/tasks/:id          ➜ Eliminar
+
+  GET    /health                 ➜ Health check
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📊 ESTRUCTURA DEL CÓDIGO                                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  src/
+  ├── app.ts                      🔌 Servidor Express
+  ├── models/Task.ts              📦 Modelo de datos
+  ├── services/DatabaseService.ts 🗄️  Acceso a BD
+  ├── controllers/TaskController.ts 🎮 Lógica de peticiones
+  └── routes/taskRoutes.ts        🛣️  Definición de rutas
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🧪 PROBAR LA API                                                         ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Opción 1: Usar requests.http en VS Code (extensión REST Client)
+            - Abrir archivo requests.http
+            - Click en "Send Request"
+
+  Opción 2: curl desde terminal
+            curl -X POST http://localhost:3000/api/tasks \
+              -H "Content-Type: application/json" \
+              -d '{"titulo":"Mi tarea","descripcion":"Desc"}'
+
+  Opción 3: Postman o Thunder Client
+            - Importar ejemplos de requests.http
+            - Probar cada endpoint
+
+  Opción 4: PowerShell
+            $body = @{titulo="..."; descripcion="..."} | ConvertTo-Json
+            Invoke-WebRequest -Uri "http://localhost:3000/api/tasks" ...
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📋 ESTADOS DE UNA TAREA                                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  🔵 pendiente      - Tarea no iniciada
+  🟡 en progreso    - Tarea en ejecución
+  🟢 completada     - Tarea finalizada
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 💻 REQUISITOS DE SISTEMA                                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  ✓ Node.js 16+ (descarga desde nodejs.org)
+  ✓ npm (viene con Node.js)
+  ✓ Editor de código (VS Code recomendado)
+  ✓ Terminal/PowerShell
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🎓 QUÉ APRENDERÁS                                                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  TypeScript
+  ├─ Tipos e interfaces
+  ├─ Clases y decoradores
+  └─ Genéricos y tipos avanzados
+
+  Node.js & Express
+  ├─ Servidor web
+  ├─ Rutas y middleware
+  └─ Manejo de solicitudes
+
+  Asincronía
+  ├─ Promises
+  ├─ Async/Await
+  └─ Manejo de errores
+
+  Arquitectura
+  ├─ Patrón MVC
+  ├─ Principios SOLID
+  └─ Separación de responsabilidades
+
+  Base de Datos
+  ├─ SQLite
+  ├─ Queries parametrizadas
+  └─ Seguridad SQL
+
+  API REST
+  ├─ Métodos HTTP
+  ├─ Códigos de estado
+  └─ Diseño de endpoints
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🔗 TECNOLOGÍAS USADAS                                                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  typescript     →  Lenguaje tipado
+  node.js        →  Runtime JavaScript
+  express        →  Framework web
+  sqlite3        →  Base de datos
+  uuid           →  IDs únicos
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📂 ARCHIVOS PRINCIPALES                                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  package.json                  → Configuración del proyecto
+  tsconfig.json                 → Configuración de TypeScript
+  src/app.ts                    → Punto de entrada
+  src/models/Task.ts            → Definición de tarea
+  src/services/DatabaseService.ts → Operaciones de BD
+  src/controllers/TaskController.ts → Lógica de API
+  src/routes/taskRoutes.ts      → Definición de endpoints
+  .env.example                  → Variables de ambiente
+  requests.http                 → Ejemplos de pruebas
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ⚙️  SCRIPTS DISPONIBLES                                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  npm install     → Instalar dependencias
+  npm run build   → Compilar TypeScript a JavaScript
+  npm run dev     → Ejecutar en modo desarrollo
+  npm start       → Ejecutar versión compilada
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🎯 PRÓXIMOS PASOS                                                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  1. Leer README.md para entender la API
+  2. Leer INSTALACION.md para instrucciones detalladas
+  3. Leer ARQUITECTURA.md para entender el diseño
+  4. Instalar: npm install
+  5. Ejecutar: npm run dev
+  6. Probar endpoints con requests.http
+  7. Estudiar el código fuente en src/
+  8. Hacer cambios y experimentar
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🆘 AYUDA                                                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Si tienes problemas:
+
+  ❌ "Cannot find module 'express'"
+     → npm install
+
+  ❌ "Port 3000 already in use"
+     → npm run dev -- --port 3001
+     → O matar proceso: npx kill-port 3000
+
+  ❌ "npm command not found"
+     → Instalar Node.js desde nodejs.org
+
+  ❌ Otros problemas
+     → Leer INSTALACION.md sección Troubleshooting
+     → Revisar documentación en README.md
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📞 RECURSOS                                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  TypeScript:        https://www.typescriptlang.org/
+  Express:           https://expressjs.com/
+  Node.js:           https://nodejs.org/
+  SQLite:            https://www.sqlite.org/
+  REST API Design:   https://restfulapi.net/
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                    ¡LISTO PARA EMPEZAR! 🚀                               ║
+║                                                                            ║
+║  npm install && npm run dev                                               ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Fecha: Noviembre 20, 2024
+Versión: 1.0.0
+Estado: Listo para producción MVP
